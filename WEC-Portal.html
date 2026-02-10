@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WEC Partner Company Sign Up</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f172a;
+      --muted:#94a3b8;
+      --text:#e2e8f0;
+      --border:#22304a;
+      --accent:#38bdf8;
+      --accent2:#34d399;
+      --danger:#fb7185;
+      --warning:#fbbf24;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(56,189,248,.25), transparent 60%),
+        radial-gradient(1000px 600px at 90% 0%, rgba(52,211,153,.18), transparent 55%),
+        linear-gradient(180deg, #070a16, var(--bg));
+      color:var(--text);
+      font-family:var(--sans);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 16px;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .shell{width: min(1100px, 100%); display:grid; grid-template-columns: 1.2fr .8fr; gap:18px;}
+    @media (max-width: 980px){
+      .shell{grid-template-columns: 1fr; }
+    }
+
+    .topbar{
+      grid-column: 1 / -1;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 4px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:10px;
+      background:
+        linear-gradient(135deg, rgba(56,189,248,.9), rgba(52,211,153,.85));
+      box-shadow: 0 10px 30px rgba(56,189,248,.15);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:10px;
+      border-radius:8px;
+      background:rgba(11,16,32,.75);
+    }
+    .brand h1{
+      margin:0; font-size:16px; letter-spacing:.2px;
+    }
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
+    .help{
+      display:flex; gap:10px; align-items:center;
+      color:var(--muted); font-size:13px;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius:999px;
+      padding:8px 12px;
+      display:inline-flex; gap:8px; align-items:center;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHeader{
+      padding:18px 18px 14px;
+      border-bottom:1px solid rgba(34,48,74,.7);
+      display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
+    }
+    .cardHeader h2{margin:0; font-size:18px}
+    .cardHeader .sub{color:var(--muted); font-size:13px; margin-top:4px; line-height:1.35}
+    .progressWrap{display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:170px}
+    .steps{
+      display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .stepDot{
+      width:10px; height:10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      opacity:.7;
+    }
+    .stepDot.active{background: var(--accent); border-color: rgba(56,189,248,.9); opacity:1}
+    .stepDot.done{background: var(--accent2); border-color: rgba(52,211,153,.9); opacity:1}
+    .progressText{color:var(--muted); font-size:12px}
+
+    .content{padding:18px}
+    .grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 640px){ .grid{grid-template-columns:1fr} }
+
+    label{display:block; font-size:12px; color: var(--muted); margin:0 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(34,48,74,.9);
+      background: rgba(2,6,23,.35);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(148,163,184,.55)}
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(56,189,248,.8);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.18);
+    }
+    textarea{min-height: 92px; resize:vertical}
+    .hint{color: rgba(148,163,184,.8); font-size:12px; margin-top:6px; line-height:1.35}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .row > *{flex: 1 1 180px}
+
+    .divider{height:1px; background: rgba(34,48,74,.7); margin:16px 0}
+    .sectionTitle{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .sectionTitle h3{margin:0; font-size:14px}
+    .badge{
+      font-size:11px; color: rgba(226,232,240,.9);
+      border:1px solid rgba(34,48,74,.9);
+      background: rgba(255,255,255,.03);
+      padding:6px 10px; border-radius:999px;
+      font-family:var(--mono);
+    }
+
+    .btnBar{
+      display:flex; gap:10px; justify-content:space-between; align-items:center;
+      margin-top:16px; padding-top:16px; border-top:1px solid rgba(34,48,74,.7);
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      border-radius:12px; padding:12px 14px;
+      font-weight:600;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .03s ease, filter .1s ease;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn.secondary{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(34,48,74,.95);
+      color: var(--text);
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(56,189,248,.95), rgba(52,211,153,.9));
+      color:#041016;
+      box-shadow: 0 12px 30px rgba(56,189,248,.12);
+    }
+    .btn.ghost{
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed rgba(34,48,74,.95);
+    }
+    .btn[disabled]{opacity:.55; cursor:not-allowed; filter:saturate(.7)}
+    .error{color: var(--danger); font-size:12px; margin-top:6px; display:none}
+    .error.show{display:block}
+    .ok{color: rgba(52,211,153,.95)}
+    .warn{color: var(--warning)}
+
+    /* Right panel */
+    .side{
+      padding:16px;
+    }
+    .sideInner{
+      padding:18px;
+    }
+    .side h3{margin:0 0 8px; font-size:15px}
+    .side p{margin:0 0 10px; color: var(--muted); font-size:13px; line-height:1.4}
+    .list{
+      margin:12px 0 0;
+      display:grid; gap:10px;
+    }
+    .item{
+      border:1px solid rgba(34,48,74,.9);
+      background: rgba(255,255,255,.02);
+      border-radius:12px;
+      padding:12px;
+    }
+    .item b{display:block; font-size:13px; margin-bottom:4px}
+    .item span{color: var(--muted); font-size:12px; line-height:1.35}
+    .mini{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-top:12px;
+      border-top:1px solid rgba(34,48,74,.7);
+      padding-top:12px;
+      color: var(--muted); font-size:12px;
+    }
+
+    .ssoRow{display:flex; gap:10px; flex-wrap:wrap}
+    .ssoBtn{
+      flex:1 1 160px;
+      display:flex; justify-content:center; align-items:center;
+      gap:10px;
+      border-radius:12px;
+      padding:12px 14px;
+      border:1px solid rgba(34,48,74,.95);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .ssoBtn:hover{filter:brightness(1.05)}
+    .kicker{font-family:var(--mono); font-size:11px; color: rgba(148,163,184,.85)}
+    .reviewBox{
+      border:1px solid rgba(34,48,74,.9);
+      background: rgba(2,6,23,.28);
+      border-radius:12px;
+      padding:14px;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .reviewBox .kv{display:grid; grid-template-columns: 150px 1fr; gap:8px 12px}
+    @media (max-width: 640px){ .reviewBox .kv{grid-template-columns: 1fr} }
+    .key{color: rgba(148,163,184,.9)}
+    .value{color: rgba(226,232,240,.95)}
+    .toast{
+      margin-top:12px;
+      border-radius:12px;
+      border:1px solid rgba(52,211,153,.35);
+      background: rgba(52,211,153,.08);
+      padding:12px;
+      color: rgba(226,232,240,.95);
+      display:none;
+    }
+    .toast.show{display:block}
+    .fineprint{
+      margin-top:10px;
+      font-size:12px;
+      color: rgba(148,163,184,.85);
+      line-height:1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>WEC Partner Portal</h1>
+          <p>Register your company to become a Workforce Engagement Consortium partner</p>
+        </div>
+      </div>
+      <div class="help">
+        <span class="pill">Need help? <a href="#" onclick="alert('Example: support@wec.org (placeholder)')">Contact support</a></span>
+        <span class="pill">Already onboarded? <a href="#" onclick="alert('Example: go to /login (placeholder)')">Sign in</a></span>
+      </div>
+    </div>
+
+    <div class="card" id="mainCard">
+      <div class="cardHeader">
+        <div>
+          <h2 id="stepTitle">Create your partner profile</h2>
+          <div class="sub" id="stepSub">
+            Start with your company details. You’ll add a primary admin and select membership preferences next.
+          </div>
+        </div>
+        <div class="progressWrap">
+          <div class="steps" aria-label="Progress">
+            <span class="stepDot active" data-dot="0"></span>
+            <span class="stepDot" data-dot="1"></span>
+            <span class="stepDot" data-dot="2"></span>
+            <span class="stepDot" data-dot="3"></span>
+            <span class="stepDot" data-dot="4"></span>
+          </div>
+          <div class="progressText" id="progressText">Step 1 of 5</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- STEP 0 -->
+        <section class="step" data-step="0">
+          <div class="sectionTitle">
+            <h3>Company information</h3>
+            <span class="badge">Required</span>
+          </div>
+          <div class="grid" style="margin-top:12px">
+            <div>
+              <label for="companyName">Legal company name</label>
+              <input id="companyName" placeholder="e.g., Palmetto Logistics LLC" autocomplete="organization" />
+              <div class="error" id="errCompanyName">Please enter your legal company name.</div>
+            </div>
+            <div>
+              <label for="dba">DBA / Trade name (optional)</label>
+              <input id="dba" placeholder="e.g., Palmetto Logistics" />
+              <div class="hint">If your customers know you by a different name, include it here.</div>
+            </div>
+
+            <div>
+              <label for="website">Company website</label>
+              <input id="website" placeholder="https://yourcompany.com" inputmode="url" autocomplete="url" />
+              <div class="error" id="errWebsite">Enter a valid website URL (include https://).</div>
+            </div>
+            <div>
+              <label for="industry">Industry</label>
+              <select id="industry">
+                <option value="">Select one…</option>
+                <option>Professional Services</option>
+                <option>Healthcare</option>
+                <option>Manufacturing</option>
+                <option>Retail</option>
+                <option>Hospitality</option>
+                <option>Construction</option>
+                <option>Education</option>
+                <option>Technology</option>
+                <option>Nonprofit</option>
+                <option>Other</option>
+              </select>
+              <div class="error" id="errIndustry">Please select an industry.</div>
+            </div>
+
+            <div>
+              <label for="employees">Approx. employee count</label>
+              <select id="employees">
+                <option value="">Select one…</option>
+                <option>1–10</option>
+                <option>11–50</option>
+                <option>51–200</option>
+                <option>201–500</option>
+                <option>501–1,000</option>
+                <option>1,000+</option>
+              </select>
+              <div class="error" id="errEmployees">Please choose an employee range.</div>
+            </div>
+
+            <div>
+              <label for="hqCountry">HQ country</label>
+              <select id="hqCountry">
+                <option value="">Select one…</option>
+                <option selected>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Australia</option>
+                <option>Other</option>
+              </select>
+              <div class="error" id="errCountry">Please select a country.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label for="hqAddress">HQ address</label>
+              <input id="hqAddress" placeholder="Street, City, State, ZIP" autocomplete="street-address" />
+              <div class="hint">Used for billing, contract routing, and regional partner mapping.</div>
+              <div class="error" id="errAddress">Please enter your HQ address.</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="sectionTitle">
+            <h3>How did you hear about WEC?</h3>
+            <span class="badge">Optional</span>
+          </div>
+          <div class="grid" style="margin-top:12px">
+            <div>
+              <label for="ref">Referral source</label>
+              <select id="ref">
+                <option value="">Select one…</option>
+                <option>Referred by a WEC member</option>
+                <option>Workshop / Event</option>
+                <option>Online search</option>
+                <option>LinkedIn</option>
+                <option>Email outreach</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="refName">Referrer name (optional)</label>
+              <input id="refName" placeholder="e.g., Jordan Smith" />
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1 -->
+        <section class="step" data-step="1" style="display:none">
+          <div class="sectionTitle">
+            <h3>Primary admin (company contact)</h3>
+            <span class="badge">Required</span>
+          </div>
+          <div class="hint" style="margin-top:10px">
+            This person will manage your partner account, add additional users, and receive contract + billing notices.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="sectionTitle">
+            <h3>Sign up options</h3>
+            <span class="badge">Recommended</span>
+          </div>
+          <div class="ssoRow" style="margin-top:12px">
+            <button class="ssoBtn" type="button" onclick="alert('Placeholder: Connect with Microsoft Entra ID')">Continue with Microsoft</button>
+            <button class="ssoBtn" type="button" onclick="alert('Placeholder: Continue with Google Workspace')">Continue with Google</button>
+            <button class="ssoBtn" type="button" onclick="alert('Placeholder: SAML SSO setup after approval')">Use SAML / Okta</button>
+          </div>
+          <div class="hint">You can also create a password now; SSO can be enabled later for your whole org.</div>
+
+          <div class="divider"></div>
+
+          <div class="grid">
+            <div>
+              <label for="firstName">First name</label>
+              <input id="firstName" placeholder="e.g., Taylor" autocomplete="given-name" />
+              <div class="error" id="errFirst">First name is required.</div>
+            </div>
+            <div>
+              <label for="lastName">Last name</label>
+              <input id="lastName" placeholder="e.g., Johnson" autocomplete="family-name" />
+              <div class="error" id="errLast">Last name is required.</div>
+            </div>
+            <div>
+              <label for="email">Work email</label>
+              <input id="email" placeholder="name@company.com" inputmode="email" autocomplete="email" />
+              <div class="error" id="errEmail">Enter a valid work email.</div>
+              <div class="hint">We’ll send a verification link and onboarding checklist.</div>
+            </div>
+            <div>
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" placeholder="(555) 555-5555" inputmode="tel" autocomplete="tel" />
+            </div>
+
+            <div>
+              <label for="role">Role / Title</label>
+              <input id="role" placeholder="e.g., HR Manager" />
+              <div class="error" id="errRole">Please enter a role/title.</div>
+            </div>
+            <div>
+              <label for="dept">Department</label>
+              <select id="dept">
+                <option value="">Select one…</option>
+                <option>Human Resources</option>
+                <option>Operations</option>
+                <option>People & Culture</option>
+                <option>Finance</option>
+                <option>Executive</option>
+                <option>Other</option>
+              </select>
+              <div class="error" id="errDept">Please select a department.</div>
+            </div>
+
+            <div>
+              <label for="password">Create password</label>
+              <input id="password" type="password" placeholder="At least 12 characters" autocomplete="new-password" />
+              <div class="hint">Use 12+ characters, 1 number, and 1 symbol. (SSO can replace passwords later.)</div>
+              <div class="error" id="errPassword">Password must be 12+ characters and include a number and symbol.</div>
+            </div>
+            <div>
+              <label for="confirm">Confirm password</label>
+              <input id="confirm" type="password" placeholder="Re-enter password" autocomplete="new-password" />
+              <div class="error" id="errConfirm">Passwords do not match.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label>
+                <input type="checkbox" id="emailPrefs" style="width:auto; margin-right:10px" />
+                Send me WEC partner updates (workshops, training schedule, and member announcements)
+              </label>
+              <div class="hint">You can change this anytime in Notifications.</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="sectionTitle">
+            <h3>Invite additional admins</h3>
+            <span class="badge">Optional</span>
+          </div>
+          <div class="hint" style="margin-top:10px">Add up to 3 additional emails now (you can invite more after approval).</div>
+          <div class="row" style="margin-top:10px">
+            <input id="invite1" placeholder="admin2@company.com (optional)" inputmode="email" />
+            <input id="invite2" placeholder="admin3@company.com (optional)" inputmode="email" />
+            <input id="invite3" placeholder="admin4@company.com (optional)" inputmode="email" />
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" data-step="2" style="display:none">
+          <div class="sectionTitle">
+            <h3>Partnership preferences</h3>
+            <span class="badge">Required</span>
+          </div>
+          <div class="hint" style="margin-top:10px">
+            These help WEC route your company to the right onboarding specialist and recommend workshops.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid">
+            <div>
+              <label for="tier">Membership tier</label>
+              <select id="tier">
+                <option value="">Select one…</option>
+                <option>Essential (Workshops + Network)</option>
+                <option>Professional (Essential + Consulting hours)</option>
+                <option>Enterprise (Professional + Dedicated Success Lead)</option>
+              </select>
+              <div class="error" id="errTier">Please select a membership tier.</div>
+              <div class="hint">You can change tiers during contracting if needed.</div>
+            </div>
+
+            <div>
+              <label for="start">Target start date</label>
+              <input id="start" type="date" />
+              <div class="error" id="errStart">Please select a start date.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label for="goals">Primary goals (choose up to 3)</label>
+              <div class="grid" style="grid-template-columns: 1fr 1fr; gap:10px">
+                <label><input type="checkbox" class="goal" value="Performance management" style="width:auto; margin-right:10px">Performance management</label>
+                <label><input type="checkbox" class="goal" value="Manager training" style="width:auto; margin-right:10px">Manager training</label>
+                <label><input type="checkbox" class="goal" value="Employee engagement" style="width:auto; margin-right:10px">Employee engagement</label>
+                <label><input type="checkbox" class="goal" value="Retention & hiring" style="width:auto; margin-right:10px">Retention & hiring</label>
+                <label><input type="checkbox" class="goal" value="Workplace culture" style="width:auto; margin-right:10px">Workplace culture</label>
+                <label><input type="checkbox" class="goal" value="Compliance & policy" style="width:auto; margin-right:10px">Compliance & policy</label>
+              </div>
+              <div class="error" id="errGoals">Select 1–3 goals.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label for="notes">Notes for WEC (optional)</label>
+              <textarea id="notes" placeholder="Anything we should know about your organization, timeline, or needs?"></textarea>
+              <div class="hint">Example: “We’d like quarterly onsite training” or “We’re onboarding a new HRIS this spring.”</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step" data-step="3" style="display:none">
+          <div class="sectionTitle">
+            <h3>Compliance & agreements</h3>
+            <span class="badge">Required</span>
+          </div>
+          <div class="hint" style="margin-top:10px">
+            Most partner programs require basic legal acknowledgements before review/approval.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid">
+            <div style="grid-column: 1 / -1">
+              <label>
+                <input type="checkbox" id="tos" style="width:auto; margin-right:10px" />
+                I agree to the WEC Partner Terms and acceptable use policy.
+              </label>
+              <div class="hint">Includes account security, user responsibilities, and partner conduct.</div>
+              <div class="error" id="errTos">You must agree to the terms to continue.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label>
+                <input type="checkbox" id="privacy" style="width:auto; margin-right:10px" />
+                I acknowledge WEC’s privacy policy and data processing for onboarding and membership services.
+              </label>
+              <div class="hint">Common items: contact info, billing data, and service usage metrics.</div>
+              <div class="error" id="errPrivacy">You must acknowledge the privacy policy to continue.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label>
+                <input type="checkbox" id="authority" style="width:auto; margin-right:10px" />
+                I confirm I’m authorized to register this company and request WEC partnership review.
+              </label>
+              <div class="error" id="errAuthority">Please confirm authorization.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1">
+              <label for="upload">Upload supporting docs (optional)</label>
+              <input id="upload" type="file" multiple />
+              <div class="hint">Examples: proof of business registration, W-9, or a signed letter of intent (if applicable).</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step" data-step="4" style="display:none">
+          <div class="sectionTitle">
+            <h3>Review & submit</h3>
+            <span class="badge">Final</span>
+          </div>
+          <div class="hint" style="margin-top:10px">
+            Confirm details before submission. After you submit, WEC will review and send next steps.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="reviewBox">
+            <div class="kv" id="reviewKv"></div>
+          </div>
+
+          <div class="toast" id="toast">
+            <b class="ok">Submitted!</b>
+            <div class="fineprint">Placeholder success state. In a real system, this would create the partner record and trigger email verification + internal review workflow.</div>
+          </div>
+
+          <div class="fineprint">
+            By submitting, you agree that WEC may contact you at the email provided to complete onboarding and contracting.
+          </div>
+        </section>
+
+        <div class="btnBar">
+          <button class="btn secondary" id="backBtn" type="button" onclick="go(-1)" disabled>Back</button>
+
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn ghost" type="button" onclick="resetForm()">Reset</button>
+            <button class="btn primary" id="nextBtn" type="button" onclick="go(1)">Continue</button>
+          </div>
+        </div>
+
+        <div class="hint" style="margin-top:10px">
+          <span class="kicker">Security:</span> Passwords are typically hashed + salted; portals also use rate limiting, MFA, and email verification for admins.
+        </div>
+      </div>
+    </div>
+
+    <aside class="card side">
+      <div class="sideInner">
+        <h3>What happens after you submit</h3>
+        <p>Most partner programs follow a review workflow. This portal mirrors typical enterprise onboarding steps.</p>
+
+        <div class="list">
+          <div class="item">
+            <b>1) Email verification</b>
+            <span>Primary admin verifies work email before the partner workspace is activated.</span>
+          </div>
+          <div class="item">
+            <b>2) Partner review</b>
+            <span>WEC confirms eligibility, tier selection, and assigns an onboarding specialist.</span>
+          </div>
+          <div class="item">
+            <b>3) Contract & billing setup</b>
+            <span>Signature routing + invoice preferences (ACH/card) + tax forms if needed.</span>
+          </div>
+          <div class="item">
+            <b>4) Kickoff & training access</b>
+            <span>Calendar invite, workshop catalog access, and admin user provisioning.</span>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span>Estimated approvals vary by tier</span>
+          <span class="pill"><span class="ok">●</span> Standard review</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const steps = [
+      { title: "Create your partner profile", sub: "Start with your company details. You’ll add a primary admin and select membership preferences next." },
+      { title: "Set up your primary admin", sub: "Choose sign-in method, create credentials, and optionally invite additional admins." },
+      { title: "Partnership preferences", sub: "Pick a membership tier, target start date, and your top goals so WEC can route your onboarding." },
+      { title: "Compliance & agreements", sub: "Agree to terms, acknowledge privacy, and confirm you’re authorized to register this company." },
+      { title: "Review & submit", sub: "Confirm details and submit for WEC review. You’ll receive next steps by email." },
+    ];
+
+    let current = 0;
+
+    const qs = (id) => document.getElementById(id);
+    const all = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function showStep(i){
+      current = Math.max(0, Math.min(steps.length - 1, i));
+      all(".step").forEach(s => s.style.display = (Number(s.dataset.step) === current ? "" : "none"));
+
+      qs("stepTitle").textContent = steps[current].title;
+      qs("stepSub").textContent = steps[current].sub;
+      qs("progressText").textContent = `Step ${current+1} of ${steps.length}`;
+
+      // dots
+      all(".stepDot").forEach(dot => {
+        const d = Number(dot.dataset.dot);
+        dot.classList.remove("active","done");
+        if (d < current) dot.classList.add("done");
+        else if (d === current) dot.classList.add("active");
+      });
+
+      // buttons
+      qs("backBtn").disabled = current === 0;
+
+      if (current === steps.length - 1){
+        qs("nextBtn").textContent = "Submit application";
+      } else {
+        qs("nextBtn").textContent = "Continue";
+      }
+
+      // build review on last step
+      if (current === 4) buildReview();
+    }
+
+    function isValidUrl(s){
+      try{
+        const u = new URL(s);
+        return (u.protocol === "http:" || u.protocol === "https:");
+      }catch{ return false; }
+    }
+    function isValidEmail(s){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||"").trim());
+    }
+    function passwordStrong(s){
+      if (!s || s.length < 12) return false;
+      const hasNum = /\d/.test(s);
+      const hasSym = /[^A-Za-z0-9]/.test(s);
+      return hasNum && hasSym;
+    }
+
+    function clearErrors(){
+      all(".error").forEach(e => e.classList.remove("show"));
+    }
+
+    function validateStep(){
+      clearErrors();
+      let ok = true;
+
+      if (current === 0){
+        if (!qs("companyName").value.trim()){ qs("errCompanyName").classList.add("show"); ok=false; }
+        if (!isValidUrl(qs("website").value.trim())){ qs("errWebsite").classList.add("show"); ok=false; }
+        if (!qs("industry").value){ qs("errIndustry").classList.add("show"); ok=false; }
+        if (!qs("employees").value){ qs("errEmployees").classList.add("show"); ok=false; }
+        if (!qs("hqCountry").value){ qs("errCountry").classList.add("show"); ok=false; }
+        if (!qs("hqAddress").value.trim()){ qs("errAddress").classList.add("show"); ok=false; }
+      }
+
+      if (current === 1){
+        if (!qs("firstName").value.trim()){ qs("errFirst").classList.add("show"); ok=false; }
+        if (!qs("lastName").value.trim()){ qs("errLast").classList.add("show"); ok=false; }
+        if (!isValidEmail(qs("email").value.trim())){ qs("errEmail").classList.add("show"); ok=false; }
+        if (!qs("role").value.trim()){ qs("errRole").classList.add("show"); ok=false; }
+        if (!qs("dept").value){ qs("errDept").classList.add("show"); ok=false; }
+
+        const p = qs("password").value;
+        const c = qs("confirm").value;
+        if (!passwordStrong(p)){ qs("errPassword").classList.add("show"); ok=false; }
+        if (p !== c){ qs("errConfirm").classList.add("show"); ok=false; }
+      }
+
+      if (current === 2){
+        if (!qs("tier").value){ qs("errTier").classList.add("show"); ok=false; }
+        if (!qs("start").value){ qs("errStart").classList.add("show"); ok=false; }
+        const goals = all(".goal:checked");
+        if (goals.length < 1 || goals.length > 3){ qs("errGoals").classList.add("show"); ok=false; }
+      }
+
+      if (current === 3){
+        if (!qs("tos").checked){ qs("errTos").classList.add("show"); ok=false; }
+        if (!qs("privacy").checked){ qs("errPrivacy").classList.add("show"); ok=false; }
+        if (!qs("authority").checked){ qs("errAuthority").classList.add("show"); ok=false; }
+      }
+
+      return ok;
+    }
+
+    function buildReview(){
+      const goals = all(".goal:checked").map(g => g.value).join(", ");
+      const invites = [qs("invite1").value, qs("invite2").value, qs("invite3").value]
+        .map(s => s.trim()).filter(Boolean).join(", ") || "None";
+
+      const rows = [
+        ["Company", qs("companyName").value.trim() || "—"],
+        ["DBA", qs("dba").value.trim() || "—"],
+        ["Website", qs("website").value.trim() || "—"],
+        ["Industry", qs("industry").value || "—"],
+        ["Employees", qs("employees").value || "—"],
+        ["HQ", `${qs("hqAddress").value.trim() || "—"} (${qs("hqCountry").value || "—"})`],
+        ["Primary admin", `${qs("firstName").value.trim()} ${qs("lastName").value.trim()}`.trim() || "—"],
+        ["Admin email", qs("email").value.trim() || "—"],
+        ["Role / Dept", `${qs("role").value.trim() || "—"} • ${qs("dept").value || "—"}`],
+        ["Tier", qs("tier").value || "—"],
+        ["Target start", qs("start").value || "—"],
+        ["Goals", goals || "—"],
+        ["Additional admins", invites],
+      ];
+
+      qs("reviewKv").innerHTML = rows.map(([k,v]) => `
+        <div class="key">${k}</div>
+        <div class="value">${escapeHtml(v)}</div>
+      `).join("");
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function go(delta){
+      // submit
+      if (current === steps.length - 1){
+        // In a real app, POST to backend here
+        qs("toast").classList.add("show");
+        qs("nextBtn").disabled = true;
+        qs("backBtn").disabled = true;
+        return;
+      }
+
+      // validate current before moving forward
+      if (delta > 0 && !validateStep()) return;
+
+      // enforce max 3 goals on step 2 UI
+      if (current === 2){
+        const checks = all(".goal");
+        checks.forEach(ch => {
+          ch.addEventListener("change", () => {
+            const selected = all(".goal:checked").length;
+            if (selected >= 3){
+              checks.forEach(c => { if (!c.checked) c.disabled = true; });
+            } else {
+              checks.forEach(c => c.disabled = false);
+            }
+          }, { once:true });
+        });
+      }
+
+      showStep(current + delta);
+    }
+
+    function resetForm(){
+      if (!confirm("Reset all fields?")) return;
+      document.querySelector("form")?.reset?.();
+      // manually reset inputs/selects/checkboxes
+      all("input, select, textarea").forEach(el => {
+        if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+        else if (el.type === "file") el.value = "";
+        else el.value = "";
+      });
+      qs("hqCountry").value = "United States";
+      clearErrors();
+      qs("toast").classList.remove("show");
+      qs("nextBtn").disabled = false;
+      showStep(0);
+    }
+
+    // Boot
+    // Default start date: 2 weeks from now (typical onboarding lead time)
+    (function(){
+      const d = new Date();
+      d.setDate(d.getDate() + 14);
+      const iso = d.toISOString().slice(0,10);
+      qs("start").value = iso;
+      showStep(0);
+    })();
+  </script>
+</body>
+</html>
